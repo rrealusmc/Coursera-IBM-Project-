@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${REPO:?Set REPO env var to owner/repo, e.g., export REPO=yourUser/yourRepo}"
+
+# ===== 0. Repo checkout root (optional) =====
+# gh repo clone "$REPO" repo-tmp && cd repo-tmp
+
+# ===== 1. ISSUE_TEMPLATE =====
+mkdir -p .github/ISSUE_TEMPLATE
+cat > .github/ISSUE_TEMPLATE/user-story.md <<'YAML'
+---
+name: User Story
+about: Create a new user story
+title: "[STORY] "
+labels: story, product-backlog
+assignees: ""
+---
+
+## User Story
+As a [role], I need [feature] so that [benefit].
+
+## Acceptance Criteria (Gherkin)
+```gherkin
+Given [context]
+When [action]
+Then [expected outcome]
